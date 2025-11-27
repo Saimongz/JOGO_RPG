@@ -1,0 +1,230 @@
+import java.util.*;
+
+public class Main {
+    static Scanner sc = new Scanner(System.in);
+    static Random rand = new Random();
+    static int vida = 100;
+
+    public static void main(String[] args) {
+
+        introducaoHistoria();
+        entrarNoCastelo();
+        gorgulaIntroducao();
+
+        jogarSalas(7); // 7 salas como combinamos
+
+        boolean venceu = enfrentarMago();
+
+        if (venceu) {
+            System.out.println("\n✨ O amuleto brilha em suas mãos…");
+            System.out.println("✨ O castelo começa a desmoronar…");
+            System.out.println("✨ Você finalmente está livre!");
+            System.out.println("\n🏆 FIM DO JOGO — VOCÊ VENCEU! 🏆");
+        } else {
+            System.out.println("\n💀 O Castelo das Sombras consumiu sua alma…");
+            System.out.println("💀 Você fracassou… mas pode tentar novamente.");
+        }
+    }
+
+    // ----------------------------------------------------------------------
+    // INTRODUÇÃO
+    // ----------------------------------------------------------------------
+
+    static void introducaoHistoria() {
+        System.out.println("\n🌲 Você desperta no meio de uma floresta sombria…");
+        System.out.println("Sua cabeça dói, seu corpo está pesado… e você não lembra de nada.");
+        System.out.println("No chão, um amuleto partido ao meio brilha fracamente.");
+        esperar();
+
+        System.out.println("\nUma sensação estranha te invade.");
+        System.out.println("Você sente… como se algo estivesse te chamando.");
+        esperar();
+
+        System.out.println("\nÀ distância, entre a névoa, você vê a silhueta de um CASTELO.");
+        System.out.println("Mesmo sem entender por quê, você sabe que precisa ir até lá.");
+        esperar();
+
+        System.out.println("\nVocê respira fundo… e segue pela trilha escura.");
+        esperar();
+    }
+
+    static void entrarNoCastelo() {
+        System.out.println("\n🕯️ Ao entrar no castelo… BOOM!");
+        System.out.println("As portas se fecham atrás de você com um estrondo assustador.");
+        esperar();
+    }
+
+    static void gorgulaIntroducao() {
+        System.out.println("\n💀 Das sombras surge uma gárgula com olhos vermelhos brilhando…");
+        System.out.println("\"Hahahaha… bem-vindo, mortal…\"");
+        esperar();
+
+        System.out.println("\n\"Você está preso no Castelo das Sombras!\"");
+        System.out.println("\"Só poderá sair se completar TODAS as provas…\"");
+        esperar();
+
+        System.out.println("\n\"Primeiro, deve sobreviver às 7 salas amaldiçoadas…\"");
+        System.out.println("\"E mesmo se sobreviver… ainda enfrentará o temido MAGO DAS CHARADAS!\"");
+        esperar();
+
+        System.out.println("\n\"Agora vá, mortal… siga em frente… se tiver coragem.\"");
+        esperar();
+    }
+
+    // ----------------------------------------------------------------------
+    // SISTEMA DAS SALAS
+    // ----------------------------------------------------------------------
+
+    static void jogarSalas(int totalSalas) {
+        for (int i = 1; i <= totalSalas; i++) {
+
+            if (vida <= 0) {
+                System.out.println("\n💀 Você morreu antes de chegar ao mago…");
+                System.exit(0);
+            }
+
+            System.out.println("\n─────────────────────────────────────");
+            System.out.println("🏰 SALA " + i + " — Escolha seu caminho");
+            System.out.println("Vida atual: " + vida);
+            System.out.println("1 — Porta da Esquerda");
+            System.out.println("2 — Porta da Direita");
+            System.out.println("3 — Subir as Escadas");
+            System.out.print("Escolha: ");
+            int escolha = sc.nextInt();
+
+            eventoAleatorioSala();
+            esperar();
+        }
+    }
+
+    static void eventoAleatorioSala() {
+        int evento = rand.nextInt(4); // 0,1,2,3 = aleatório
+
+        switch (evento) {
+            case 0:
+                System.out.println("\n👹 Um MONSTRO salta da escuridão!");
+                System.out.println("Ele te ataca e você perde 20 de HP!");
+                vida -= 20;
+                break;
+
+            case 1:
+                System.out.println("\n🕳️ Uma ARMADILHA explode no chão!");
+                System.out.println("Você perde 10 de HP!");
+                vida -= 10;
+                break;
+
+            case 2:
+                System.out.println("\n💎 Você encontrou um TESOURO brilhante!");
+                System.out.println("Ele restaura 15 de HP!");
+                vida += 15;
+                if (vida > 100) vida = 100;
+                break;
+
+            case 3:
+                System.out.println("\n🌫️ Nada acontece… mas o silêncio é assustador.");
+                break;
+        }
+
+        if (vida < 0) vida = 0;
+
+        System.out.println("Vida atual: " + vida);
+    }
+
+    // ----------------------------------------------------------------------
+    // MAGO DAS CHARADAS
+    // ----------------------------------------------------------------------
+
+    static boolean enfrentarMago() {
+        System.out.println("\n🔥 Você finalmente chega à torre mais alta…");
+        System.out.println("O MAGO DAS CHARADAS surge entre chamas douradas!");
+        esperar();
+
+        System.out.println("\n\"Vejo que sobreviveu… mas só sairá vivo se responder minhas três charadas!\"");
+        esperar();
+
+        String[] perguntas = {
+                "O que cai de pé e corre deitado?",   // CHUVA
+                "O que passa na frente do sol e não faz sombra?", // VENTO
+                "Mesmo parada, sempre avanço. O que sou?", // HORA
+                "Nasço grande e morro pequeno. O que sou?", // CHAMA
+                "Sigo você em todo lugar, mas desapareço no escuro. O que sou?" // SOMBRA
+        };
+
+        String[] respostas = {
+                "chuva",
+                "vento",
+                "hora",
+                "chama",
+                "sombra"
+        };
+
+        // Escolher 3 charadas aleatórias SEM repetir
+        ArrayList<Integer> indices = new ArrayList<>();
+        while (indices.size() < 3) {
+            int r = rand.nextInt(5);
+            if (!indices.contains(r)) indices.add(r);
+        }
+
+        // FASE FINAL
+        for (int indice : indices) {
+
+            System.out.println("\n🔥 CHARADA DO MAGO:");
+            System.out.println(perguntas[indice]);
+
+            int dicas = 0;
+
+            while (true) {
+                System.out.println("\n1 — Responder");
+                System.out.println("2 — Pedir dica (custa 5 HP)");
+                System.out.print("Escolha: ");
+                int escolha = sc.nextInt();
+                sc.nextLine();
+
+                if (escolha == 2) {
+                    if (vida < 5) {
+                        System.out.println("Você não tem vida suficiente para pedir dica!");
+                    } else {
+                        vida -= 5;
+                        System.out.println("Dica: A resposta tem relação com " + gerarDica(indice));
+                        System.out.println("Vida atual: " + vida);
+                        dicas++;
+                    }
+                    continue;
+                }
+
+                System.out.print("Resposta: ");
+                String r = sc.nextLine().toLowerCase();
+
+                if (r.equals(respostas[indice])) {
+                    System.out.println("\n✨ \"Muito bem… parece que você não é tão burro quanto parece…\"");
+                    break;
+                } else {
+                    System.out.println("\n💀 \"ERROU! VOLTE PARA O INÍCIO!\"");
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    static String gerarDica(int id) {
+        switch (id) {
+            case 0: return "água ou clima";
+            case 1: return "ar";
+            case 2: return "tempo";
+            case 3: return "fogo";
+            case 4: return "luz";
+        }
+        return "";
+    }
+
+    // ----------------------------------------------------------------------
+    // UTILITÁRIOS
+    // ----------------------------------------------------------------------
+
+    static void esperar() {
+        System.out.println("\n(Pressione ENTER para continuar…) ");
+        sc.nextLine();
+    }
+}
